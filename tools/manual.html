@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wukong72Spec · 七十二变</title><style>*{box-sizing:border-box}html{background:#faf9f5;color:#223133;font:16px/1.8 system-ui,-apple-system,sans-serif;scroll-padding-top:12px}body{display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1440px;margin:0 auto}aside{position:sticky;top:0;height:100vh;overflow:auto;background:#153e3c;padding:35px 24px;color:#fff}aside strong{display:block;font-size:20px;margin-bottom:20px}aside small{display:block;color:#f2c375;font-size:12px;letter-spacing:.1em;margin:21px 10px 6px}nav a{display:block;padding:4px 10px;border-radius:6px;color:#e2f0eb;font-size:14px;text-decoration:none}nav a:hover,nav a[aria-current]{color:#fff;background:#32605b}main{padding:0 clamp(20px,5vw,88px);min-width:0}section{padding:50px 0;border-bottom:1px dashed #a5b9ac}label{color:#847051;letter-spacing:.04em;font-size:12px;font-weight:600;overflow-wrap:anywhere}h1{color:#143b36;line-height:1.28;font-size:clamp(28px,3vw,42px);letter-spacing:-.8px;margin:14px 0 22px}h2{font-size:23px;margin:34px 0 10px;line-height:1.4}h3{font-size:18px}h4{margin-bottom:5px}p,li,td,th,h1,h2{overflow-wrap:anywhere}li{margin:6px 0}ol,ul{padding-left:1.45em}a{color:#00655b;text-underline-offset:4px}blockquote{background:#e9f1e9;padding:16px 20px;border-left:4px solid #1b705e;border-radius:0 10px 10px 0;margin:20px 0}blockquote p{margin:0}.grid{overflow:auto;border:1px solid #dddcd5;border-radius:11px;margin:18px 0}table{border-collapse:collapse;width:100%;min-width:570px;text-align:left;font-size:14px;line-height:1.65;background:white}td,th{padding:12px;vertical-align:top;border-bottom:1px solid #edece6}td:first-child{min-width:105px;font-weight:600}th{color:#1e4944;background:#e4ece6;white-space:nowrap}tr:last-child td{border:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:18px;background:#153e3c;color:white;border-radius:10px}summary{cursor:pointer;color:#116657}button{border:1px solid #729590;color:white;background:transparent;border-radius:8px;padding:8px 10px;cursor:pointer}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}.stats b{font-size:28px;border-radius:9px;padding:12px 16px;color:#15463f;background:#eae9df}.stats em{font-size:14px;font-weight:500;font-style:normal}.stats b:nth-child(2){background:#f6dfac}footer{padding:30px 0}#menu{display:none}@media(max-width:840px){body{display:block}aside{height:auto;position:relative;padding:16px 20px}aside strong{margin:0;display:inline}nav{display:none}aside.open nav{display:grid;grid-template-columns:1fr 1fr}nav small{grid-column:1/-1}#menu{display:block;float:right}#print{display:none}section{padding:30px 0}.stats{grid-template-columns:1fr 1fr}.stats b{font-size:24px;padding:6px 12px}}@media print{body{display:block}main{padding:0}section{break-before:page;padding:0;border:none}section:first-child{break-before:auto}aside,footer,details{display:none}html{font:11pt/1.45 system-ui}.grid{overflow:visible}table{font-size:9pt;min-width:0}td,th{padding:6px;white-space:normal}tr,blockquote{break-inside:avoid}h2,h3{break-after:avoid}pre{background:white;color:#222}}#launchpad{padding:22px;background:#fff;border:1px solid #d9e3da;border-radius:15px;margin:20px 0}
+#launchpad label{display:block;color:#32524d;font-size:14px;margin:14px 0 4px}
+#launchpad input,#launchpad textarea{width:100%;font:15px/1.6 system-ui;border:1px solid #cddad4;color:#153e3c;padding:10px 12px;border-radius:7px}
+#launchpad textarea{margin-top:14px}
+#launchpad button{font-weight:600;font-size:14px;padding:10px 16px;background:#17594e;border-color:transparent}
+#launchpad .modes{display:flex;gap:4px;background:#eff3ef;border-radius:10px;padding:4px}
+#launchpad .modes button{flex:1}#launchpad button[aria-pressed=false],#launchpad #download{background:#eff3ef;color:#355a53}
+#launchpad .actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:16px 0 8px;font-size:14px}
+#helper,#msg{font-size:13px;color:#4e6763}#msg{color:#895414}
+#route{display:flex;gap:6px;margin-top:22px}#route a{flex:1;text-decoration:none;text-align:center;padding:12px 4px;background:#e5efe8;border-radius:7px;font-weight:bold;font-size:15px}
+#route a:hover{background:#f5dbae}#route small{display:block;font-weight:400;color:#32524d}
+@media(max-width:600px){#route{flex-wrap:wrap}#route a{flex:1 0 29%}#launchpad{padding:12px}#launchpad button{padding:9px;font-size:13px}#launchpad .actions{gap:9px}}
+@media print{#launchpad,#route{display:none}}
+</style><aside><button id="menu">目录</button><strong>Wukong72Spec</strong><button id="print" onclick="window.print()">打印 / 保存 PDF</button><nav>{{nav}}</nav></aside><main>{{sections}}<footer><a href="#s0">回到手册总览 ↑</a></footer></main><script>const bar=document.querySelector('aside'),links=[...document.querySelectorAll('nav a')],items=[...document.querySelectorAll('section')];document.getElementById('menu').onclick=()=>bar.classList.toggle('open');for(let a of links)a.onclick=()=>bar.classList.remove('open');function show(){let k=0;items.forEach((x,i)=>{if(x.getBoundingClientRect().top<120)k=i});links.forEach((a,i)=>a.toggleAttribute('aria-current',i===k))}show();window.addEventListener('scroll',show,{passive:true});const el=id=>document.getElementById(id);
+let resumeMode=false;
+function clearDraft(){el("draft").hidden=true;el("out").value="";el("msg").textContent=""}
+function mode(r){
+ resumeMode=r;clearDraft();
+ el('fresh').setAttribute('aria-pressed',String(!r));el('resume').setAttribute('aria-pressed',String(r));
+ el("startbox").hidden=r;el("resumebox").hidden=!r;
+ el("make").textContent=r?"生成续做指令":"生成启动指令";
+ el("helper").textContent=r?"请让执行人能访问该目录及其引用的文件。本页不会读取磁盘或自动更改进度。":"仅在本页生成指令。把指令与手册、可访问的资料交给 AI 或执行人，才会开始读取和保存。";
+}
+el("fresh").onclick=()=>mode(false);el("resume").onclick=()=>mode(true);
+for(let i of ['doc','fig','progress'])el(i).oninput=clearDraft;
+function source(v){
+ if(!v)throw Error("请填写资料位置。");
+ if(!/^https?:/i.test(v))return v;
+ const u=new URL(v);if(u.protocol!=="https:"||!/(^|\.)(feishu\.cn|larksuite\.com)$/i.test(u.hostname)||u.username||u.password)throw Error('请使用本地资料或飞书文档链接。');
+ return u.origin+u.pathname;
+}
+function figma(v){
+ let u;try{u=new URL(v)}catch{throw Error("请填写 Figma 设计链接。")}
+ if(u.protocol!=="https:"||!["www.figma.com","figma.com"].includes(u.hostname)||!/^\/(design|file)\/[a-zA-Z0-9]+(\/|$)/.test(u.pathname)||u.username||u.password)throw Error('请检查 Figma 文件或节点链接。');
+ const node=u.searchParams.get("node-id");if(node!==null&&!/^\d+[:-]\d+$/.test(node))throw Error("请核对 Figma 节点编号。");
+ return u.origin+u.pathname+(node?'?node-id='+node.replace(':','-'):'');
+}
+el("make").onclick=()=>{
+ clearDraft();try{
+ let text;
+ if(resumeMode){
+ let path=el('progress').value.trim();
+ if(!path||/^https?:/i.test(path))throw Error('请填写项目目录、已附进度文件名或 progress.md 路径。');
+ text='$wukong72spec 请按《Wukong72Spec 工作手册》继续已有项目。\n项目或进度位置　'+path+'\n\n先查进度，已暂停时执行 resume 并回读状态，核对最近有效决定、实际产物和输入版本。按当前状态从第一个未完成动作继续。已完成的内容不重做，待决定时只问当前问题，受阻时说明最小恢复条件。先分版保存产物，再更新进度和下一动作。遵守已有的开工限制。';
+ }else{
+ text='$wukong72spec 按《Wukong72Spec 工作手册》启动项目。\n需求文档　'+source(el("doc").value.trim())+'\n首版 Figma　'+figma(el("fig").value.trim())+'\n\n先查是否已有同一目标的 progress.md，已有则按记录续做。新目标先建独立变更目录和进度记录，再进入 Explore。读取正文，用 Figma MCP 核对并保存原稿。缺原稿只保存受阻草稿并请求补齐。材料齐全再交一份带差异与验收场景的产品定义，等我确认。按手册的流转表分版保存产物，先记决定再推进。每次停下写清下一动作。未授权时不创建应用。';
+ }
+ el("draft").hidden=false;el("out").value=text;
+ el("msg").textContent=resumeMode?"已生成续做指令。":"已生成启动指令。链接仅保留文档路径与 Figma 节点。";
+ }catch(err){el("msg").textContent=err.message}
+};
+el("copy").onclick=async()=>{try{await navigator.clipboard.writeText(el('out').value);el("msg").textContent="指令已复制。"}catch{el("out").select();el("msg").textContent="内容已选中，请用系统复制。"}};
+el("download").onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([el("out").value],{type:"text/markdown;charset=utf-8"}));
+ a.download=resumeMode?'继续项目.md':'启动项目.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+};
+</script></html>

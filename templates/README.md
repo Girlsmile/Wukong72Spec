@@ -10,6 +10,7 @@ openspec/
   changes/<变更名>/
     progress.md             接手先读，当前节点和下一动作
     artifacts/              原稿、方向、原型、试样、构建与验证证据分版保存
+    source-notes.md         来源、版本、读取结果和原稿缺口
     proposal.md             一份产品定义
     specs/<能力名>/spec.md   本次行为变化
     design.md               技术方案与确认稿索引
@@ -19,7 +20,7 @@ openspec/
 
 ## 首次立项
 
-从[启动入口](../START.md)开始。先按[节点流转表](../core/flow.md)为本次目标复制[进度记录](change/progress.md)。其他模板按需加入，工作文件以相对路径关联。
+从[启动入口](../START.md)开始。先按[节点流转表](../core/flow.md)为本次目标运行 [init](../core/commands.md) 建立[进度记录](change/progress.md)。其他模板按需加入，工作文件以相对路径关联。
 
 1. 把[决定记录](decisions.md)作为产品唯一的确认索引。在本次变更目录中按当前节点补入 change 下的其余模板。保留原模板，将示例占位文字替换成事实。
 2. [产品定义](change/proposal.md)同时包含资料依据、提案与规格摘要。把功能编号对应的场景放进[能力规格](change/specs/capability-name/spec.md)，按能力复制目录并改名。新产品没有已交付行为时使用 ADDED Requirements。不要把参考应用的全部功能写成新产品既有规格。

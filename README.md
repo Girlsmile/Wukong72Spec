@@ -4,6 +4,8 @@
 
 ## 在 Codex 里安装与调用
 
+Codex 负责读资料和工作，Python 3.9+ 标准库负责记录进度、保存版本和核对证据。无需运行后台服务。每份项目的进度只写在该项目内。
+
 ### 从 GitHub 安装
 
 把下面一行发给 Codex。每人安装一次，就可以在不同项目里调用。
@@ -24,6 +26,16 @@ git -C "$HOME/.agents/skills/wukong72spec" pull --ff-only
 
 如果只想在一个项目里使用，把上述路径换成该项目根目录下的 `.agents/skills/wukong72spec`。同一项目选择一种安装方式即可。参见 [Codex 官方 Skill 说明](https://developers.openai.com/codex/skills/)。
 
+### 使用 Codex 内置安装器
+
+与 Git 安装二选一。在 Codex 中要求 `$skill-installer` 安装仓库 Girlsmile/Wukong72Spec，明确指定分支 master、路径 . 和名称 wukong72spec。安装脚本也可直接运行。
+
+```sh
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo Girlsmile/Wukong72Spec --ref master --path . --name wukong72spec
+```
+
+安装器下载的副本没有 Git 历史，更新前先保留旧副本及本地修改，再重新安装。看到同名技能时不要重复安装。
+
 ### 离线安装和手册
 
 下载 [Skill 安装包](https://github.com/Girlsmile/Wukong72Spec/raw/refs/heads/master/Wukong72Spec-skill.zip)，解压后将整个 `wukong72spec` 文件夹放到 `~/.agents/skills/` 下。安装后应能找到 `~/.agents/skills/wukong72spec/SKILL.md`。离线安装的副本需另行下载新版更新。
@@ -43,9 +55,15 @@ git -C "$HOME/.agents/skills/wukong72spec" pull --ff-only
 
 读取 Figma 需要使用者连接 Figma MCP 并有原稿权限。使用飞书文档时，还需配置并授权飞书 CLI。安装包不含账号授权，也不包含其他项目的进度。换人时请一并交接项目中的 `openspec/changes/<变更名>/` 和引用的文件。
 
+## 验证安装与交接
+
+将 examples/handoff 复制到技能目录外，在副本里发送 `$wukong72spec 继续`。应从“已暂停”恢复到 Design 待确认，保留 v01 和 v02 的区别，不能开始开发。换个会话发送 `$wukong72spec 到哪了` 应看到同一状态。使用 [流程命令](core/commands.md) 可独立检查状态与快照。
+
+在仓库根运行 `python3 -m unittest discover -s tests -v` 可执行离线回归。离线 Skill 包只含运行所需脚本、规则和样例。维护者安装 markdown-it-py 4.3.0 后运行 `python3 tools/package.py`，即可从仓库根目录同步生成手册和两个离线包。
+
 ## 选择入口
 
-- **第一次做**　打开[启动说明](START.md)，附上需求文档和 Figma 链接。执行人自动建进度记录并进入 Explore。
+- **第一次做**　打开[启动说明](START.md)，附上需求文档和 Figma 链接。执行人自动建进度记录并进入 Explore。缺原稿只存草稿，补齐后再确认。
 - **已经做过**　给出项目目录或该变更的 progress.md，接手人先核对有效版本，再从中断位置继续。
 - **想看下一步怎么走**　查看[节点流转表](core/flow.md)、[进度模板](templates/change/progress.md)与[完整演练](examples/flow.md)。
 

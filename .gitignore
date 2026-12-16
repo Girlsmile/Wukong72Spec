@@ -6,3 +6,7 @@ Thumbs.db
 .env
 .env.*
 /openspec/changes/
+
+__pycache__/
+*.pyc
+.ruff_cache/

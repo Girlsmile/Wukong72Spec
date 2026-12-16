@@ -1,0 +1,13 @@
+<div id="launchpad">
+<div class="modes"><button id="fresh" aria-pressed="true">启动新项目</button><button id="resume" aria-pressed="false">继续已有项目</button></div>
+<div id="startbox">
+<label for="doc">需求文档</label><input id="doc" placeholder="附件名、本地文件路径或飞书文档链接" autocomplete="off">
+<label for="fig">首版设计</label><input id="fig" type="url" placeholder="https://www.figma.com/design/…" autocomplete="off">
+</div>
+<div id="resumebox" hidden><label for="progress">项目目录或进度记录</label><input id="progress" placeholder="例如 项目目录/openspec/changes/restore-draft/progress.md" autocomplete="off"></div>
+<div class="actions"><button id="make">生成启动指令</button><a href="#s1">查看启动说明</a></div>
+<span id="helper">仅在本页生成指令。把指令与手册、可访问的资料交给 AI 或执行人，才会开始读取和保存。</span>
+<div id="draft" hidden><textarea id="out" rows="7" readonly aria-label="可复制的对话指令"></textarea><div class="actions"><button id="copy">复制指令</button><button id="download">下载 Markdown</button></div></div>
+<div id="msg" role="status"></div>
+</div>
+<div id="route"><a href="#s4">Explore<small>产品定义</small></a><a href="#s5">Style<small>风格选择</small></a><a href="#s6">Design<small>交互稿</small></a><a href="#s7">Develop<small>试样与实现</small></a><a href="#s8">Verify<small>验收结论</small></a></div>
