@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wukong72Spec"
+  short_description: "从需求文档和 Figma 启动产品定义、设计与开发，按进度续做和验收"
+  default_prompt: "用 $wukong72spec 启动或继续本项目，先核对资料和已有进度，按当前节点推进。"
