@@ -102,7 +102,7 @@ def render(path, group):
         .replace("</table>", "</table></div>")
     )
     if path == Path("README.md"):
-        stats = '<div class="stats"><b>2 <em>项输入</em></b><b>4 <em>项决定</em></b><b>5 <em>个阶段</em></b><b>6 <em>种技术栈</em></b></div>'
+        stats = '<div class="stats"><b>2 <em>类资料</em></b><b>≤4 <em>次确认</em></b><b>5 <em>个阶段</em></b><b>6 <em>份适配指南</em></b></div>'
         launcher = Path("tools/launcher.html").read_text(encoding="utf8")
         content = content.replace("</h1>", "</h1>" + stats).replace(
             "<h2>在 Codex", launcher + "<h2>在 Codex"
@@ -150,6 +150,15 @@ files = [Path(p) for p in pages] + [
 package("团队执行手册-文档版.zip", files + [page])
 package(
     "Wukong72Spec-skill.zip",
-    files + [Path(p) for p in ("SKILL.md", "agents/openai.yaml", "scripts/wukong.py")],
+    files
+    + [
+        Path(p)
+        for p in (
+            "SKILL.md",
+            "agents/openai.yaml",
+            "scripts/wukong.py",
+            "scripts/boards.py",
+        )
+    ],
     "wukong72spec/",
 )

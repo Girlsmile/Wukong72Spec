@@ -14,6 +14,23 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
+sys.dont_write_bytecode = True
+from boards import manifest, validate_board
+
+TARGET = "最终交付"
+ROUTE = "实现基准"
+STACK = "实现技术栈"
+STACKS = (
+    "auto",
+    "native",
+    "flutter",
+    "react-native",
+    "expo",
+    "uni-app",
+    "web",
+    "custom",
+)
+WEB_TARGETS = ("web", "h5")
 SKILL = Path(__file__).resolve().parents[1]
 ROOT = Path.cwd().resolve()
 CHANGES = ROOT / "openspec/changes"
@@ -173,10 +190,19 @@ def save(c, text, action, edits, index=None):
     return new
 
 
+NO_ORIGINAL = "原稿待补"
+EXPORTED_ORIGINAL = "原稿导出图（见 Explore 快照及来源说明）"
+
+
+def figma_link(value):
+    link = url(value)
+    require(urlsplit(link).hostname in ("www.figma.com", "figma.com"), "缺 Figma 链接")
+    return link
+
+
 def initialize(c, a):
     require(not inside(c / "progress.md").exists(), "已有记录，使用 status 或 resume")
-    fig = url(a.figma)
-    require(urlsplit(fig).hostname in ("www.figma.com", "figma.com"), "缺 Figma 链接")
+    fig = figma_link(a.figma) if a.figma else NO_ORIGINAL
     if "://" in a.doc:
         doc = url(a.doc)
         require("figma.com" not in urlsplit(doc).hostname, "需求应为本地文件或飞书文档")
@@ -188,12 +214,15 @@ def initialize(c, a):
     text = template.replace("【变更名】", c.name)
     props = {
         "工作目标 / 本次做到哪里": a.goal,
+        TARGET: a.target or "product",
+        STACK: a.stack or "auto",
+        ROUTE: "逐页设计稿",
         "输入": doc + " ＋ " + fig,
         STATE: "进行中",
         STAGE: "Explore",
         DOC: "待读取",
         FIG: "待读取",
-        NEXT: "读需求并取得原稿预览",
+        NEXT: "核对原版行为、源码与 SDK 契约，读取需求和原稿，整理功能复原与差异",
         **dict.fromkeys([ACTIVE, CANDIDATE, DECISION, BLOCK, BEFORE], "无"),
     }
     return save(c, text, "建立变更并登记资料", props)
@@ -255,6 +284,94 @@ def check_spec(base):
         "【" not in proposal and ids(proposal) == covered,
         "提案与规格的功能 ID 不一致或含未填模板",
     )
+
+
+def sources(value):
+    if not isinstance(value, str):
+        return set()
+    parts = [v.strip() for v in value.split("+")]
+    return set(parts) if len(set(parts)) == len(parts) else set()
+
+
+def parity(proposal):
+    """Read the feature map in the reviewed proposal, without a second scope file."""
+    section = re.split(
+        "^## ", proposal.partition("## 功能复原与差异")[2], flags=re.MULTILINE
+    )[0]
+    modes = {}
+    for line in section.splitlines():
+        row = [v.strip() for v in line.strip().strip("|").split("|")]
+        if not re.fullmatch(r"F[0-9]{2,}", row[0]):
+            continue
+        feature = row[0]
+        require(
+            len(row) == 8 and all(row) and feature not in modes,
+            feature + " 复原表需八列、每项一行且不得留空",
+        )
+        methods = sources(row[-1])
+        require(
+            row[-1] in ("excluded", "pending")
+            or (methods and methods <= {"local", "service", "sdk"}),
+            feature + " 验证方式不明确",
+        )
+        modes[feature] = methods
+    expected = set(re.findall(r"(?<![a-zA-Z0-9])F[0-9]{2,}(?![a-zA-Z0-9])", proposal))
+    require(
+        modes and set(modes) == expected,
+        "请在提案的「功能复原与差异」表逐项说明产品行为和技术约束",
+    )
+    return modes
+
+
+def check_features(c, base, f, report):
+    if STACK not in f:  # original snapshots did not have a feature matrix
+        return
+    approved = re.findall(r"explore/v[0-9]{2,}", f.get(ACTIVE, ""))
+    require(len(approved) == 1, "缺已批准的产品定义")
+    expected = parity(read(c / "artifacts" / approved[0] / "proposal.md"))
+    results = report.get("features")
+    require(isinstance(results, dict), "缺各端功能验证明细")
+    for platform in targets(f[TARGET]):
+        checks = results.get(platform)
+        require(
+            isinstance(checks, dict) and set(checks) == set(expected),
+            platform + " 功能覆盖与提案不符",
+        )
+        for feature, methods in expected.items():
+            item = checks[feature]
+            name = platform + " " + feature
+            require(
+                "pending" not in methods
+                and isinstance(item, dict)
+                and sources(item.get("mode")) == methods
+                and item.get("status") == "pass",
+                name + " 未按约定来源完成实测",
+            )
+            evidence = item.get("evidence")
+            if len(methods) == 1:
+                evidence = {next(iter(methods)): evidence}
+            require(
+                isinstance(evidence, dict) and set(evidence) == methods,
+                name + " 需为每种约定来源提供实测记录",
+            )
+            for method, path in evidence.items():
+                label = name + " " + method
+                require(
+                    isinstance(path, str)
+                    and path.strip()
+                    and not Path(path).is_absolute(),
+                    label + " 缺实测记录",
+                )
+                proof = inside(base / path, base)
+                require(
+                    proof.is_file()
+                    and proof.stat().st_size
+                    and proof != base / "result.json",
+                    label + " 证据不可用",
+                )
+            require(
+                len(set(evidence.values())) == len(methods), name + " 各来源需独立证据"
+            )
 
 
 def digest(base):
@@ -343,9 +460,214 @@ def check_stage(base, stage):
     check_links(base)
 
 
+def targets(value):
+    items = value.split(",")
+    require(
+        all(re.fullmatch(r"[a-z][a-z0-9-]*", v) for v in items),
+        "目标端应为小写英文短名",
+    )
+    require(len(items) == len(set(items)), "目标端重复")
+    require(
+        len(items) == 1 or not set(items).intersection({"design", "product", "app"}),
+        "请列出具体目标端，不能混用泛指目标",
+    )
+    return items
+
+
+def project_file(root, value):
+    require(
+        isinstance(value, str) and value.strip() and not Path(value).is_absolute(),
+        "缺项目相对路径",
+    )
+    path = inside(ROOT / value)
+    require(
+        path.exists() and not path.is_relative_to(root / "artifacts"),
+        "工程文件缺失或指向快照",
+    )
+    require(
+        not any(
+            (d / "boards.json").is_file()
+            for d in [path.parent, path.parent.parent]
+            if d.is_relative_to(ROOT)
+        ),
+        "不能将设计画板当作工程",
+    )
+    return path
+
+
+def check_project(c, target, stack, run):
+    project = project_file(c, run.get("project"))
+    if stack == "auto":
+        stack = (
+            "web"
+            if target in WEB_TARGETS
+            else "native"
+            if target in ("ios", "android")
+            else "custom"
+        )
+    if stack == "native" and target == "ios":
+        require(
+            project.is_dir()
+            and project.suffix in (".xcworkspace", ".xcodeproj")
+            and inside(
+                project
+                / (
+                    "contents.xcworkspacedata"
+                    if project.suffix == ".xcworkspace"
+                    else "project.pbxproj"
+                )
+            ).is_file(),
+            "缺 iOS 工程或工作区",
+        )
+        return
+    require(
+        project.is_file()
+        and project.stat().st_size > 0
+        and project.suffix.lower() not in (".zip", ".md"),
+        "缺工程入口文件",
+    )
+    if stack == "native" and target == "android":
+        require(
+            project.name
+            in (
+                "settings.gradle",
+                "settings.gradle.kts",
+                "build.gradle",
+                "build.gradle.kts",
+            ),
+            "缺 Android Gradle 工程",
+        )
+        return
+    if stack == "web":
+        require(target in WEB_TARGETS, "网页交付不能代替其他目标端")
+        require(
+            project.name == "package.json"
+            or project.suffix.lower()
+            in (
+                ".html",
+                ".htm",
+                ".js",
+                ".ts",
+                ".tsx",
+                ".jsx",
+                ".mjs",
+                ".vue",
+                ".svelte",
+                ".php",
+                ".py",
+            ),
+            "缺 Web 项目入口",
+        )
+    else:
+        require(
+            project.suffix.lower() not in (".html", ".htm"),
+            "离线设计稿不能代替目标工程",
+        )
+    entry = project_file(
+        c, run.get("entry", run.get("project") if stack == "web" else None)
+    )
+    require(
+        entry.is_file()
+        and entry.stat().st_size
+        and entry.suffix.lower() not in (".json", ".zip", ".md"),
+        "缺实际业务入口",
+    )
+    if stack == "custom" and target not in WEB_TARGETS:
+        require(entry.suffix.lower() not in (".html", ".htm"), "需提供宿主或业务入口")
+    if stack == "flutter":
+        require(
+            project.name == "pubspec.yaml"
+            and re.search(r"(?m)^\s*flutter\s*:", read(project))
+            and entry.suffix == ".dart",
+            "需 Flutter 清单和 Dart 入口",
+        )
+    if stack in ("react-native", "expo"):
+        require(
+            project.name == "package.json"
+            and entry.suffix in (".js", ".jsx", ".tsx", ".ts", ".mjs", ".cjs"),
+            "需 React Native 或 Expo 清单及 JS/TS 入口",
+        )
+        manifest_data = json.loads(read(project))
+        require(
+            isinstance(manifest_data, dict)
+            and isinstance(manifest_data.get("dependencies"), dict)
+            and (
+                "expo" in manifest_data["dependencies"]
+                if stack == "expo"
+                else {"react-native", "expo"}.intersection(
+                    manifest_data["dependencies"]
+                )
+            ),
+            "找不到对应的运行依赖",
+        )
+    if stack == "uni-app":
+        require(
+            project.name == "pages.json"
+            and inside(project.with_name("manifest.json")).is_file()
+            and entry.suffix.lower()
+            in (".vue", ".nvue", ".uvue", ".uts", ".js", ".ts"),
+            "需 uni-app 页面配置、应用配置与入口",
+        )
+
+
+def check_delivery(c, base, f):
+    # Snapshots made before target-specific evidence was required remain readable.
+    if STACK not in f and f.get(TARGET) in (None, "web", "product"):
+        return
+    platforms = targets(f.get(TARGET, "product"))
+    for platform in platforms:
+        folder = inside(base / "runs" / platform) if len(platforms) > 1 else base
+        run = json.loads(read(folder / "run.json"))
+        require(
+            isinstance(run, dict)
+            and run.get("target") == platform
+            and run.get("mode") == ("web" if platform in WEB_TARGETS else "app"),
+            platform + " 运行入口不符，预览不能替代实际交付",
+        )
+        expected = f.get(STACK, "auto")
+        stack = run.get("stack", expected)
+        require(
+            stack in STACKS and expected in ("auto", stack),
+            platform + " 技术栈与约定不符",
+        )
+        check_project(c, platform, stack, run)
+        require(
+            isinstance(run.get("launch"), str)
+            and run["launch"].strip()
+            and read(folder / "run.log").strip()
+            and any(image(p) for p in folder.glob("launch.*")),
+            platform + " 缺启动方式、运行日志或截图",
+        )
+
+
+def check_new_design(c, base):
+    validate_board(base)
+    ids = set(
+        re.findall(
+            r"(?<![A-Za-z0-9])F[0-9]{2,}(?![A-Za-z0-9])", read(c / "proposal.md")
+        )
+    )
+    data = manifest(base)
+    covered = set()
+    for page in data["pages"]:
+        covered.update(re.findall(r"F[0-9]{2,}", page["features"]))
+    nonvisual = data.get("nonvisual", {})
+    require(
+        isinstance(nonvisual, dict)
+        and all(isinstance(v, str) and v.strip() for v in nonvisual.values()),
+        "非界面能力需写实测方式",
+    )
+    require(
+        covered and ids == covered.union(nonvisual),
+        "画板功能覆盖不匹配 "
+        + str(sorted(ids.symmetric_difference(covered.union(nonvisual)))),
+    )
+
+
 def snapshot(c, text, a):
     f = fields(text)
     stage = STAGES[f[STAGE]]
+    require(stage == "explore" or not (a.figma or a.preview), "原稿仅在 Explore 录入")
     target = inside(c / "artifacts" / stage)
     n = (
         max(
@@ -360,7 +682,15 @@ def snapshot(c, text, a):
     with tempfile.TemporaryDirectory(dir=c) as tmp:
         base = Path(tmp)
         if stage == "explore":
+            doc, sep, source = f.get("输入", "").rpartition(" ＋ ")
+            if a.figma:
+                require(sep and doc, "缺少需求来源")
+                edits["输入"] = doc + sep + figma_link(a.figma)
+            elif a.preview and source == NO_ORIGINAL:
+                edits["输入"] = doc + sep + EXPORTED_ORIGINAL
             check_spec(c)
+            if STACK in f and not blocked:
+                parity(read(c / "proposal.md"))
             for name in ["proposal.md", "source-notes.md"]:
                 shutil.copyfile(inside(c / name), base / name)
             for spec in (c / "specs").glob("*/spec.md"):
@@ -383,9 +713,13 @@ def snapshot(c, text, a):
             shutil.copytree(src, base, dirs_exist_ok=True)
         check_links(base)
         if stage == "verify" and not blocked:
-            check_build(base, f)
+            check_build(c, base, f)
         if not blocked:
             check_stage(base, stage)
+            if stage == "design":
+                check_new_design(c, base)
+            if stage == "build":
+                check_delivery(c, base, f)
         sha = fingerprint(base)
         target.mkdir(parents=True, exist_ok=True)
         final = target / version.split("/")[1]
@@ -399,7 +733,7 @@ def snapshot(c, text, a):
     todo = {
         "explore": "确认产品定义",
         "style": "选择视觉方向",
-        "design": "确认交互稿",
+        "design": "确认逐页画板和状态说明",
         "trial": "核实开工授权",
         "build": "进入 Verify",
         "verify": "核对全部验收结论",
@@ -440,13 +774,15 @@ def verify_version(c, text, version, working=False):
             )
 
 
-def check_build(base, f):
+def check_build(c, base, f):
     builds = re.findall(r"build/v[0-9]{2,}", f.get(ACTIVE, ""))
     data = json.loads(read(base / "result.json"))
     require(
         builds and isinstance(data, dict) and data.get("build") == builds[-1],
         "报告与生效构建不符",
     )
+
+    check_features(c, base, f, data)
 
 
 def validate(c, text):
@@ -459,7 +795,7 @@ def validate(c, text):
     require(f.get(DOC) == f.get(FIG) == "已读取", "需求和原稿尚未核验")
     doc, sep, figma = f.get("输入", "").rpartition(" ＋ ")
     require(
-        sep and doc and urlsplit(url(figma)).hostname in ("figma.com", "www.figma.com"),
+        sep and doc and (figma == EXPORTED_ORIGINAL or figma == figma_link(figma)),
         "资料引用不完整",
     )
     if not doc.startswith("https://"):
@@ -468,6 +804,8 @@ def validate(c, text):
         require(doc == url(doc), "请使用永久文档链接")
     versions = re.findall(VERSION, f.get(ACTIVE, ""))
     required = list(STAGES.values())[: list(STAGES).index(f[STAGE])]
+    if f.get(ROUTE) == "选定风格直接实现" and "design" in required:
+        required.remove("design")
     require(
         [v.split("/")[0] for v in versions][: len(required)] == required,
         "上游版本缺失或顺序不符",
@@ -480,8 +818,10 @@ def validate(c, text):
     for version in versions:
         check_working = not candidate.startswith("explore/") or version == candidate
         verify_version(c, text, version, working=check_working)
+        if version.startswith("build/"):
+            check_delivery(c, c / "artifacts" / version, f)
         if version.startswith("verify/"):
-            check_build(c / "artifacts" / version, f)
+            check_build(c, c / "artifacts" / version, f)
     if f.get(DECISION, "无") != "无":
         require(
             DECISIONS.is_file() and f[DECISION] in read(DECISIONS), "无法定位产品决定"
@@ -492,15 +832,59 @@ def advance(c, text, a):
     f = fields(text)
     stage = f[STAGE]
     key = STAGES[stage]
-    require(f.get(CANDIDATE) == a.version, "必须是当前候选版本")
+    if a.stack:
+        require(
+            key in ("style", "design", "trial")
+            and f.get(STACK, "auto") in ("auto", a.stack),
+            "不能静默更换已确定的技术栈",
+        )
+        f[STACK] = a.stack
+    if a.target:
+        require(
+            key in ("style", "design", "trial")
+            and f.get(TARGET, "product") in ("product", "app", a.target),
+            "不能静默更换已确定的平台",
+        )
+        f[TARGET] = a.target
+    selected = (
+        a.direct
+        and key == "design"
+        and f.get(CANDIDATE) == "无"
+        and f[STATE] == "进行中"
+        and a.version.startswith("style/")
+        and a.version in re.findall(VERSION, f.get(ACTIVE, ""))
+    )
+    require(selected or f.get(CANDIDATE) == a.version, "必须是当前候选版本")
     validate(c, text)
     active = re.findall(VERSION, f.get(ACTIVE, ""))
-    active = [v for v in active if v.split("/")[0] != key] + [a.version]
+    if not selected:
+        active = [v for v in active if v.split("/")[0] != key] + [a.version]
     edits = {ACTIVE: "、".join(active), CANDIDATE: "无", STATE: "进行中", BLOCK: "无"}
+    if a.target:
+        edits[TARGET] = a.target
+    if a.stack:
+        edits[STACK] = a.stack
+    require(not (a.design_only and a.direct), "不能同时指定只做设计和直接实现")
     require(not a.design_only or key == "design", "仅 Design 可按只做设计结束")
+    require(
+        not a.design_only or f.get(TARGET) == "design",
+        "应用目标不能以 HTML 结束",
+    )
+    require(
+        f.get(TARGET) != "design" or key != "design" or a.design_only,
+        "仅设计目标不能默认开工",
+    )
+    if a.direct:
+        require(
+            (key == "style" or selected) and f.get(TARGET, "product") != "design",
+            "仅工程交付可在选定风格后直接开工",
+        )
+        edits[ROUTE] = "选定风格直接实现"
+    elif key in ("style", "design"):
+        edits[ROUTE] = "逐页设计稿"
     if key in ("explore", "style", "design", "trial"):
         require(
-            f[STATE] == "待确认" and a.decision and a.decision.strip(),
+            (selected or f[STATE] == "待确认") and a.decision and a.decision.strip(),
             "尚缺用户明确决定",
         )
         require(
@@ -543,7 +927,19 @@ def advance(c, text, a):
         edits.update({STATE: "已完成", NEXT: "查看 artifacts/" + a.version})
     else:
         nxt = list(STAGES)[list(STAGES).index(stage) + 1]
+        if a.direct:
+            nxt = "Develop 试样"
         edits.update({STAGE: nxt, NEXT: "按已确认范围执行 " + nxt})
+        if nxt.startswith("Develop") and f.get(TARGET, "product") != "design":
+            edits[NEXT] = (
+                "在独立 "
+                + f.get(TARGET, "product")
+                + " 工程执行"
+                + nxt
+                + "，在每个目标端运行真实工程，分别保留启动证据"
+            )
+        if nxt == "Design":
+            edits[NEXT] = "逐页制作设计画板，保留最终目标 " + f.get(TARGET, "原目标")
     return save(c, text, "采用 " + a.version, edits)
 
 
@@ -611,14 +1007,22 @@ def main():
             q.add_argument("change", nargs="?")
         else:
             q.add_argument("change")
+        if name in ("init", "advance"):
+            q.add_argument(
+                "--target",
+                action="append",
+                help="目标端，可重复，例如 --target ios --target android",
+            )
+            q.add_argument("--stack", choices=STACKS)
         if name == "init":
             q.add_argument("--doc", required=True)
-            q.add_argument("--figma", required=True)
+            q.add_argument("--figma", help="原稿链接，缺失时可先保存受阻草稿")
             q.add_argument("--goal", default="按产品定义完成本次变更")
         if name in ("pause", "block", "rollback"):
             q.add_argument("--reason", default="用户要求", required=name != "pause")
         if name == "snapshot":
             q.add_argument("--preview")
+            q.add_argument("--figma", help="Explore 补录的原稿链接")
             q.add_argument("--dir", dest="directory")
             q.add_argument("--blocked")
         if name in ("advance", "rollback"):
@@ -626,9 +1030,17 @@ def main():
         if name == "advance":
             q.add_argument("--decision")
             q.add_argument("--design-only", action="store_true")
+            q.add_argument(
+                "--direct", "--start-app", dest="direct", action="store_true"
+            )
             q.add_argument("--passed", action="store_true")
     a = p.parse_args()
     cmd = a.command
+    if cmd in ("init", "advance") and a.target:
+        a.target = ",".join(targets(",".join(a.target)))
+        require(
+            cmd == "init" or a.target != "design", "不能在实施时将交付目标改成设计稿"
+        )
     if not a.change:
         paths = sorted(inside(CHANGES).glob("*/progress.md"))
         for path in paths:

@@ -11,13 +11,47 @@
 #route a:hover{background:#f5dbae}#route small{display:block;font-weight:400;color:#32524d}
 @media(max-width:600px){#route{flex-wrap:wrap}#route a{flex:1 0 29%}#launchpad{padding:12px}#launchpad button{padding:9px;font-size:13px}#launchpad .actions{gap:9px}}
 @media print{#launchpad,#route{display:none}}
-</style><aside><button id="menu">目录</button><strong>Wukong72Spec</strong><button id="print" onclick="window.print()">打印 / 保存 PDF</button><nav><small>开始使用</small><a href="#s0">启动与继续</a><a href="#s1">启动说明</a><a href="#s2">节点流转表</a><a href="#s3">流程命令</a><small>通用流程</small><a href="#s4">Explore　产品定义</a><a href="#s5">Style　风格选择</a><a href="#s6">Design　交互稿</a><a href="#s7">Develop　开工与实现</a><a href="#s8">Verify　验收</a><small>技术栈适配</small><a href="#s9">如何选择</a><a href="#s10">iOS</a><a href="#s11">Android</a><a href="#s12">Flutter</a><a href="#s13">React Native</a><a href="#s14">uni-app</a><a href="#s15">Web / H5</a><small>复用模板</small><a href="#s16">使用方法</a><a href="#s17">进度记录</a><a href="#s18">四项决定</a><a href="#s19">产品定义</a><a href="#s20">行为规格</a><a href="#s21">技术方案</a><a href="#s22">任务清单</a><a href="#s23">验证证据</a><small>完整示例</small><a href="#s24">流转演练</a><a href="#s25">恢复草稿</a><a href="#s26">当前规格</a><a href="#s27">提案</a><a href="#s28">增量规格</a><a href="#s29">技术决定</a><a href="#s30">实施任务</a><a href="#s31">证据示例</a></nav></aside><main><section id="s0"><label>开始使用　/　README.md</label><h1>Wukong72Spec · 七十二变</h1><div class="stats"><b>2 <em>项输入</em></b><b>4 <em>项决定</em></b><b>5 <em>个阶段</em></b><b>6 <em>种技术栈</em></b></div>
-<p><strong>从一份需求文档和一个 Figma 链接开始。</strong> 产品负责人决定范围、风格、交互稿和开工条件。执行人负责查资料、提出建议、实施、测试和修复。流程在 Verify 给出可复验结论后结束。</p>
+</style><aside><button id="menu">目录</button><strong>Wukong72Spec</strong><button id="print" onclick="window.print()">打印 / 保存 PDF</button><nav><small>开始使用</small><a href="#s0">启动与继续</a><a href="#s1">启动说明</a><a href="#s2">节点流转表</a><a href="#s3">流程命令</a><small>通用流程</small><a href="#s4">Explore　产品定义</a><a href="#s5">Style　风格选择</a><a href="#s6">Design　交互稿</a><a href="#s7">Develop　开工与实现</a><a href="#s8">Verify　验收</a><small>技术栈适配</small><a href="#s9">如何选择</a><a href="#s10">iOS</a><a href="#s11">Android</a><a href="#s12">Flutter</a><a href="#s13">React Native</a><a href="#s14">uni-app</a><a href="#s15">Web / H5</a><small>复用模板</small><a href="#s16">使用方法</a><a href="#s17">进度记录</a><a href="#s18">四项决定</a><a href="#s19">产品定义</a><a href="#s20">行为规格</a><a href="#s21">技术方案</a><a href="#s22">任务清单</a><a href="#s23">验证证据</a><small>完整示例</small><a href="#s24">流转演练</a><a href="#s25">恢复草稿</a><a href="#s26">当前规格</a><a href="#s27">提案</a><a href="#s28">增量规格</a><a href="#s29">技术决定</a><a href="#s30">实施任务</a><a href="#s31">证据示例</a></nav></aside><main><section id="s0"><label>开始使用　/　README.md</label><h1>Wukong72Spec · 七十二变</h1><div class="stats"><b>2 <em>类资料</em></b><b>≤4 <em>次确认</em></b><b>5 <em>个阶段</em></b><b>6 <em>份适配指南</em></b></div>
+<p><strong>先搞清原版做了什么，再按目标平台交付真实功能。</strong> 有原版应用或源码时，先走通用户任务并核对 SDK 与接口。缺源码也可以从需求和 Figma 开始。产品负责人决定范围、风格、逐页稿和开工条件。执行人负责查资料、提出建议、实施、测试和修复。流程在 Verify 给出可复验结论后结束。</p>
+<h2>探索时先看产品和代码</h2>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>原版功能</th>
+<th>必须保留</th>
+<th>可以调整</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>搜索</td>
+<td>查询条件、历史去重与上限、分页和失败重试</td>
+<td>入口、结果布局、状态管理和缓存实现</td>
+</tr>
+<tr>
+<td>播放</td>
+<td>真实播放源和授权、集数与进度语义、失败和恢复</td>
+<td>控件造型、播放器封装和生命周期管理结构</td>
+</tr>
+<tr>
+<td>收藏</td>
+<td>账号与来源隔离、服务同步、失败回滚</td>
+<td>导航位置、反馈动画、数据层拆分</td>
+</tr>
+</tbody>
+</table></div>
+<p>这是分析示例。项目以实际产品定义为准。按<a href="#s4">探索规则</a>把证据、差异边界和实测方法写到同一份提案。原版 SDK 默认保留，跨端替换需列出兼容性、授权和影响后再决定。需要联网的功能不能用离线预览验收。</p>
+<h2>选完风格以后</h2>
+<ul>
+<li><strong>“按 06 开始还原应用”</strong>　直接创建或继续独立应用工程，用实际构建和运行结果验收。</li>
+<li><strong>“选 06，先看设计稿”</strong>　输出画板总览。每个页面、弹层、空态和错误态都能独立查看，按编号提修改。</li>
+<li><strong>“只做设计”</strong>　确认逐页稿后结束。已有工程目标时，设计成果仅作为开发依据。</li>
+</ul>
 <div id="launchpad">
 <div class="modes"><button id="fresh" aria-pressed="true">启动新项目</button><button id="resume" aria-pressed="false">继续已有项目</button></div>
 <div id="startbox">
-<label for="doc">需求文档</label><input id="doc" placeholder="附件名、本地文件路径或飞书文档链接" autocomplete="off">
-<label for="fig">首版设计</label><input id="fig" type="url" placeholder="https://www.figma.com/design/…" autocomplete="off">
+<label for="doc">原版源码或需求文档</label><input id="doc" placeholder="本地源码目录、需求文件或飞书文档链接" autocomplete="off">
+<label for="fig">首版设计（可后补）</label><input id="fig" type="url" placeholder="https://www.figma.com/design/…" autocomplete="off">
 </div>
 <div id="resumebox" hidden><label for="progress">项目目录或进度记录</label><input id="progress" placeholder="例如 项目目录/openspec/changes/restore-draft/progress.md" autocomplete="off"></div>
 <div class="actions"><button id="make">生成启动指令</button><a href="#s1">查看启动说明</a></div>
@@ -25,7 +59,7 @@
 <div id="draft" hidden><textarea id="out" rows="7" readonly aria-label="可复制的对话指令"></textarea><div class="actions"><button id="copy">复制指令</button><button id="download">下载 Markdown</button></div></div>
 <div id="msg" role="status"></div>
 </div>
-<div id="route"><a href="#s4">Explore<small>产品定义</small></a><a href="#s5">Style<small>风格选择</small></a><a href="#s6">Design<small>交互稿</small></a><a href="#s7">Develop<small>试样与实现</small></a><a href="#s8">Verify<small>验收结论</small></a></div>
+<div id="route"><a href="#s4">Explore<small>产品定义</small></a><a href="#s5">Style<small>风格选择</small></a><a href="#s6">Design<small>逐页稿</small></a><a href="#s7">Develop<small>试样与实现</small></a><a href="#s8">Verify<small>验收结论</small></a></div>
 <h2>在 Codex 里安装与调用</h2>
 <p>Codex 负责读资料和工作，Python 3.9+ 标准库负责记录进度、保存版本和核对证据。无需运行后台服务。每份项目的进度只写在该项目内。</p>
 <h3>从 GitHub 安装</h3>
@@ -82,7 +116,7 @@
 <p>在仓库根运行 <code>python3 -m unittest discover -s tests -v</code> 可执行离线回归。离线 Skill 包只含运行所需脚本、规则和样例。维护者安装 markdown-it-py 4.3.0 后运行 <code>python3 tools/package.py</code>，即可从仓库根目录同步生成手册和两个离线包。</p>
 <h2>选择入口</h2>
 <ul>
-<li><strong>第一次做</strong>　打开<a href="#s1">启动说明</a>，附上需求文档和 Figma 链接。执行人自动建进度记录并进入 Explore。缺原稿只存草稿，补齐后再确认。</li>
+<li><strong>第一次做</strong>　打开<a href="#s1">启动说明</a>，可从原版源码开始，也可附上需求文档和 Figma 链接。执行人自动建进度记录并进入 Explore。缺原稿只存草稿，补齐后再确认。</li>
 <li><strong>已经做过</strong>　给出项目目录或该变更的 progress.md，接手人先核对有效版本，再从中断位置继续。</li>
 <li><strong>想看下一步怎么走</strong>　查看<a href="#s2">节点流转表</a>、<a href="#s17">进度模板</a>与<a href="#s24">完整演练</a>。</li>
 </ul>
@@ -112,7 +146,7 @@
 </tr>
 <tr>
 <td><a href="#s6">Design</a></td>
-<td>可离线操作的 HTML 和 ZIP，注明模拟能力</td>
+<td>离线画板总览、独立页面与状态说明</td>
 <td>③ 哪版交互与视觉作为开发基准</td>
 <td>核验最影响实现的风险</td>
 </tr>
@@ -189,13 +223,14 @@
 </ul>
 <p>新产品从两份资料开始。已有产品只读取受影响的当前规格、相关在途变更与最近决定。未改变视觉方向的迭代沿用已确认风格。接手人从第一项未完成工作继续，避免要求用户重新描述背景。</p>
 </section><section id="s1"><label>开始使用　/　START.md</label><h1>从这里启动或继续项目</h1>
-<p><strong>新项目给两份资料。已有项目给一份进度记录。</strong> 发起人只需要在对话里选下面一种说法，执行人负责创建和更新文件。已安装 Wukong72Spec 的同事可在指令前加上 <code>$wukong72spec</code>。以下是对话指令，无需在终端运行。</p>
+<p><strong>新项目可以从原版应用、源码或需求与原稿开始。已有项目给一份进度记录。</strong> 发起人只需要在对话里选下面一种说法，执行人负责创建和更新文件。已安装 Wukong72Spec 的同事可在指令前加上 <code>$wukong72spec</code>。以下是对话指令，无需在终端运行。</p>
 <h2>启动</h2>
+<p>有原版 App 或项目时，优先利用已有资料，先分析产品行为和技术契约，说明允许变化与必须保留的部分。可先从源码归纳需求。启动无需再让用户填写清单。下列指令也适用于暂无源码的情况。</p>
 <blockquote>
 <p>按本手册启动一个新项目。<br />
 需求文档【附件、本地路径或飞书文档链接】<br />
 首版 Figma【文件或节点链接】<br />
-请先检查当前项目是否已有同一目标的进度记录，避免重复建档。新目标建立独立变更目录和进度记录。直接进入 Explore，保存首版原稿，输出一份带验收条件的产品定义。在第一次需要我决定时停下，告诉我产物位置和下一步。不要提前建应用。</p>
+请先检查当前项目是否已有同一目标的进度记录，避免重复建档。新目标建立独立变更目录和进度记录。直接进入 Explore，保存首版原稿，输出含功能复原表及逐端验收条件的产品定义。在第一次需要我决定时停下，告诉我产物位置和下一步。不要提前建应用。</p>
 </blockquote>
 <h2>继续或换人</h2>
 <blockquote>
@@ -228,10 +263,10 @@
 </tr>
 <tr>
 <td>选 06，标题用 03 的字体</td>
-<td>记录对应提案版本与组合方式，进入 Design</td>
+<td>记录选择并制作逐页稿。明确按此开发时进入目标端实现</td>
 </tr>
 <tr>
-<td>回到上一版交互稿</td>
+<td>回到上一版逐页稿</td>
 <td>找出上一版及其依据，更新当前引用，保留后续版本，标明要重新核对的内容</td>
 </tr>
 <tr>
@@ -253,6 +288,7 @@
 <p><strong>启动 → Explore → Style → Design → Develop（先试样，再实现）→ Verify → 给出结论</strong></p>
 <p>启动是入口，Develop 内部有两个动作，主流程仍是五个阶段。每次先把本节点的成果保存在项目目录，记录依据、版本与去向，再让下一节点读取。progress.md 决定从哪里继续，不能按文件名最大版本号猜。</p>
 <p>进度由<a href="#s3">流程命令</a>维护。先保存、再回读，任何回答不得超前于文件。</p>
+<p>每个目标端的真实功能都要保留。风格已选且明确直接开工时，走 Style → Develop 试样 → 实现 → Verify，按风格与规格验收，不强制先做 HTML。逐页评审路径如下。</p>
 <h2>交接表</h2>
 <div class="grid"><table>
 <thead>
@@ -266,14 +302,14 @@
 <tbody>
 <tr>
 <td><a href="#s1">启动</a></td>
-<td>文档位置和 Figma 链接</td>
+<td>需求或源码分析记录，已有原稿位置</td>
 <td>当前变更、progress.md 和来源定位</td>
 <td>找到或建立对应记录，直接进入 Explore</td>
 </tr>
 <tr>
 <td><a href="#s4">Explore</a></td>
 <td>需求、首版画面、已有规格</td>
-<td>原稿快照、产品定义、功能 ID、验收场景</td>
+<td>原稿快照、产品定义、产品和代码差异表、功能 ID、验收场景</td>
 <td>原稿和需求已核验、结构检查通过、人确认对应版本 → Style</td>
 </tr>
 <tr>
@@ -285,8 +321,8 @@
 <tr>
 <td><a href="#s6">Design</a></td>
 <td>有效产品定义、被选中的风格及素材</td>
-<td>整套 HTML、离线 ZIP、素材清单、代表截图、离线检查</td>
-<td>人确认交互稿 → Develop 试样。只做设计则结束</td>
+<td>画板总览、独立静态页面、状态清单、离线 ZIP</td>
+<td>人确认逐页稿 → Develop 试样。只做设计则结束</td>
 </tr>
 <tr>
 <td><a href="#s7">Develop · 试样</a></td>
@@ -320,7 +356,7 @@
   artifacts/
     explore/v01/             来源说明、首版图、产品定义与场景快照
     style/v01/               十套方向、比较页、选中说明
-    design/v01/              index.html、assets/、离线包及自测记录
+    design/v01/              index.html、pages/、boards.json、素材和自测记录
     trial/v01/               适配判断、试样对照、差异说明
     build/v01/               可重建版本指纹、环境、构建日志与启动证据
     verify/v01/              UI、用例、质量、重复度及结论
@@ -420,7 +456,15 @@
 </tr>
 <tr>
 <td>首次启动</td>
-<td><code>WK init reader --doc &quot;需求.md&quot; --figma &quot;https://www.figma.com/design/ABC/Reader?node-id=1-2&quot;</code></td>
+<td><code>WK init reader --target android --stack native --goal &quot;复原应用的真实功能&quot; --doc &quot;需求.md&quot; --figma &quot;https://www.figma.com/design/ABC/Reader?node-id=1-2&quot;</code></td>
+</tr>
+<tr>
+<td>只有源码时先整理有出处的本地需求，缺原稿也能建档</td>
+<td><code>WK init reader --doc &quot;原版分析.md&quot; --target android --target ios --stack flutter</code></td>
+</tr>
+<tr>
+<td>在原变更中补录链接和已核验原稿</td>
+<td><code>WK snapshot reader --figma &quot;https://www.figma.com/design/ABC/Reader&quot; --preview &quot;材料/原稿.png&quot;</code>。只有授权导出图时省略 --figma，在 source-notes.md 记录出处</td>
 </tr>
 <tr>
 <td>暂停、恢复</td>
@@ -456,6 +500,61 @@
 </tr>
 </tbody>
 </table></div>
+<h2>记录真实交付目标</h2>
+<p>用 --target 记录每个约定运行端，如 ios、android、web、h5、mp-weixin、desktop，其他端使用小写英文短名。多个端分别传入，例如 <code>--target ios --target android --stack flutter</code>。app 和 product 用于暂未确定具体端的情况，design 仅表示只交设计。--stack 取 auto、native、flutter、react-native、expo、uni-app、web 或 custom。技术栈未定或各端不同时选 auto，构建时在各自的 run.json 写明。按现有工程判断，不能凭框架名称假设交付双端。</p>
+<p>明确按选中风格直接开工时，用 <code>WK advance reader --version style/v01 --decision &quot;用户实际原话&quot; --direct</code>。兼容旧写法 --start-app。只选方向时不带此参数。已选方案且尚未出稿时仍可按同一版本和新授权直接开工。目标端或技术栈未定，可在确认风格、画板或试样时再指定。真实产品不能用 --design-only 提前结束。</p>
+<h3>实际运行证据</h3>
+<p>单端在 build 本次材料根目录放 run.json、run.log、launch.png（也支持 JPEG 和 WebP）。多端按 runs/ios/、runs/android/ 等目录分别保存这三项，共用一份 build.md。每份 run.json 都写实际 target、stack、mode、project、entry 和 launch。mode 在 web 或 h5 时为 web，其他端为 app。launch 写实际启动方法。project 和 entry 均相对产品根目录，不能指向设计快照。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>技术栈</th>
+<th>project</th>
+<th>entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>native</td>
+<td>iOS 的 .xcworkspace 或 .xcodeproj，Android 的 Gradle 入口</td>
+<td>原生项目由构建目标定位</td>
+</tr>
+<tr>
+<td>flutter</td>
+<td>pubspec.yaml</td>
+<td>实际 Dart 主入口</td>
+</tr>
+<tr>
+<td>react-native / expo</td>
+<td>有对应运行依赖的 package.json</td>
+<td>实际 JS 或 TS 注册入口、路由文件</td>
+</tr>
+<tr>
+<td>uni-app</td>
+<td>与 manifest.json 同目录的 pages.json</td>
+<td>实际应用入口或页面</td>
+</tr>
+<tr>
+<td>web</td>
+<td>package.json 或真实站点文件</td>
+<td>实际网页、客户端或服务端启动文件</td>
+</tr>
+<tr>
+<td>custom</td>
+<td>其他工程配置文件</td>
+<td>真实业务入口</td>
+</tr>
+</tbody>
+</table></div>
+<p>结构检查无法证明实际运行。逐端测试，区分真实服务、本地业务、模拟数据和不可用项。Web 产品可以用 HTML 实现，画板总览不能充当产品。</p>
+<h3>按原版功能验收</h3>
+<p>新项目在 proposal.md 内按<a href="#s19">八列表模板</a>填写“功能复原与差异”。同一编号的功能约束、实现和证据要一致。Verify 的 result.json 除原有字段，还要有 features 对象。每个目标端下列出所有确认的功能编号，例如以下片段。</p>
+<pre><code class="language-json">{&quot;features&quot;:{&quot;android&quot;:{&quot;F01&quot;:{&quot;mode&quot;:&quot;sdk&quot;,&quot;status&quot;:&quot;pass&quot;,&quot;evidence&quot;:&quot;android/F01.md&quot;}}}}
+</code></pre>
+<p>单一来源的 evidence 是相对本次验证目录的实测文件。多种来源用加号连接，按来源分别引用独立实测文件。例如扫码查货的 F01 同时验证 SDK 回调和接口查询。</p>
+<pre><code class="language-json">{&quot;features&quot;:{&quot;android&quot;:{&quot;F01&quot;:{&quot;mode&quot;:&quot;sdk + service&quot;,&quot;status&quot;:&quot;pass&quot;,&quot;evidence&quot;:{&quot;sdk&quot;:&quot;android/scan.md&quot;,&quot;service&quot;:&quot;android/query.md&quot;}}}}}
+</code></pre>
+<p>写明原版依据、真实环境、关键动作、实际结果和对应日志或画面。mode 必须和已确认提案一致。excluded 需要排除项的反向验证。pending、模拟数据、未测或受阻不得填通过，使用 block 或受阻快照保留现有材料。旧版没有复原表时保留原记录，补做差异分析和实测，不能把旧结论当成真实功能已通过。</p>
 <h2>快照前先准备</h2>
 <p>Explore 在 <code>openspec/changes/reader/</code> 内直接创建三个工作文件。不要自己创建版本目录。需求读不到时用 block。原稿未读到但已读需求时，仍要写完可确定的内容并使用受阻快照。</p>
 <ol>
@@ -480,8 +579,8 @@
 </tr>
 <tr>
 <td>Design · design/v01</td>
-<td>index.html、offline.zip、checks.md、素材和复验截图</td>
-<td>确认交互稿后 advance。仅设计加 --design-only</td>
+<td>由 <a href="#s6">画板生成器</a> 输出的总览、boards.json、pages、逐页审阅和离线包</td>
+<td>确认逐页稿后 advance。仅设计加 --design-only</td>
 </tr>
 <tr>
 <td>Develop 试样 · trial/v01</td>
@@ -509,9 +608,20 @@
 <li>脚本检查的是结构、引用和文件内容是否改变。画面真实性、方案独立性、决定语义、测试真实性需要执行者逐项核实。旧项目的局部调整可沿用原流程，不能用形式文件补齐跳过的步骤。</li>
 </ul>
 </section><section id="s4"><label>通用流程　/　core/explore.md</label><h1>Explore · 一份产品定义</h1>
-<p><strong>输入</strong>　一份本地或飞书需求文档，一个 Figma 链接。<br />
+<p><strong>输入</strong>　已有原版应用、源码或需求记录，以及可用的设计依据。先使用已经取得的资料。<br />
 <strong>输出</strong>　一份可阅读的<a href="#s19">产品定义</a>，首版预览和详细场景作为附件。<br />
 <strong>人工决定 ①</strong>　本期究竟做什么。</p>
+<h2>先分析原版</h2>
+<p>在获准的原应用或测试环境中操作，优先走一条从入口到结果、退出再进入的完整路径。再核对主要分支、断网、权限拒绝、重试与多账号隔离。记下应用版本、平台、入口、真实数据来源和观测结果。没有可运行版本时继续读代码，明确区分代码推断与运行实证。</p>
+<p>有源码时核对实际构建目标、依赖清单、锁定版本、初始化条件和调用链。每条功能追到页面事件、状态变更、请求或本地读写、回调和清理。用相对路径与符号标明证据。版本库、构建产物和 SDK 示例中的代码不能自动算成已启用功能。不要记录密钥或复制供应商许可证。</p>
+<h3>同一份产品定义里分清四件事</h3>
+<ol>
+<li><strong>产品必须保留</strong>　用户要完成什么、结果如何排序或持久化、权益、数量、错误和恢复。即使换了页面结构，验收结果也应一致。用户已明确删减的功能要有排除依据和反向检查。</li>
+<li><strong>产品可差异化</strong>　入口、布局、信息密度、视觉语言、操作步骤和反馈。说明新方案的用户价值及不可改变的结果。不要先假定原版每张页面都要保留。</li>
+<li><strong>代码可重构</strong>　路由、模块边界、状态管理、缓存、平台适配、SDK 外部封装。依据现有项目选技术栈。共享代码与各平台宿主要分别核对。</li>
+<li><strong>不能擅改</strong>　供应商与 SDK、版本约束、签名与鉴权、许可证绑定、接口字段与状态码、回调顺序、业务 ID、存储兼容、隐私同意和权限。明确哪项是供应商要求、哪项是现有实现选择。不同平台允许使用对应官方包或桥接层，不能照搬旧包身份或密钥。无适配包时给出影响和备选，获得授权后再换依赖。</li>
+</ol>
+<p>按<a href="#s19">提案模板</a>逐项填写，给产品看一份摘要和差异表。若同一任务涉及多种独立能力，应按验收边界拆开。外部服务用 service，SDK 路径用 sdk，原本本地完成的行为用 local，用户明确排除的用 excluded，来源不明确用 pending。一次操作依赖多种来源时可写 sdk + service，例如先通过扫码 SDK 取码再查询线上目录，验收时分别核对回调与服务结果。待核实项仅是分析结论，取得依据后修订对应行并保留版本再验收。未提供源码不能推断技术细节，已知必须保留的契约不能因缺少配置改为本地模式。</p>
 <h2>把两份资料读实</h2>
 <div class="grid"><table>
 <thead>
@@ -595,63 +705,51 @@
 </table></div>
 <p>每个方案编号 01–10，给出名称、画面、适合场景和一个明显代价。十个方向应有结构或交互上的差异。只有配色变化的版本合并为同一方向。推荐一套并给出与产品目标相关的理由。</p>
 <blockquote>
-<p>推荐【编号和名称】，因为【主任务收益】。另一个可选方向是【编号】，代价是【差别】。希望以哪一套制作完整交互稿？</p>
+<p>推荐【编号和名称】，因为【主任务收益】。另一个可选方向是【编号】，代价是【差别】。采用哪套方向？</p>
 </blockquote>
 <p>用户选择后，在<a href="#s18">决定记录</a>写清采用哪套布局、哪些局部元素保留以及哪些不要。混选时用一张合成预览说明组合结果。若是既有产品的小迭代且方向没有变化，注明沿用的版本，直接进入 <a href="#s6">Design</a>。</p>
+<p>有明确开发授权时，直接按选定风格和规格进入目标端工程；仅选择方向时制作逐页画板。</p>
 <p><strong>本节点结束时</strong>　保留全部方向、比较页与组合说明。Design 读取产品定义版本和已选编号，不靠对话猜选项。 <a href="#s2">核对流转条件</a> · <a href="#s17">更新进度</a></p>
-</section><section id="s6"><label>通用流程　/　core/design.md</label><h1>Design · 体验后定稿</h1>
-<p><strong>依据</strong>　功能编号与选定风格。<br />
-<strong>输出</strong>　本地 HTML、解压即用的 ZIP、素材与页面索引。<br />
-<strong>人工决定 ③</strong>　哪一版视觉和交互作为实现基准。</p>
-<h2>先把功能映射到原型</h2>
-<p>从主任务开始画出入口、操作、结果、离开与返回。逐个对照 Explore 的功能表。对每条需求都说明它对应哪一页、哪种状态；数据安全、授权等无法靠原型证明的规则，单列到实测清单。</p>
-<div class="grid"><table>
-<thead>
-<tr>
-<th>体验路径</th>
-<th>设计稿需要能操作到的结果</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>首次进入 → 完成任务</td>
-<td>主入口可见，点击反馈明确，完成后状态可理解</td>
-</tr>
-<tr>
-<td>中途退出 → 重新进入</td>
-<td>按确认规则保留或丢弃数据，返回位置正确</td>
-</tr>
-<tr>
-<td>空内容 → 有内容</td>
-<td>空态提供下一步，成功后可核对变化</td>
-</tr>
-<tr>
-<td>加载 → 失败 → 重试</td>
-<td>能区分等待和失败，已有内容按规则保留</td>
-</tr>
-<tr>
-<td>弹层、键盘、滚动</td>
-<td>关闭路径明确，操作区不被底栏遮住</td>
-</tr>
-</tbody>
-</table></div>
-<h2>离线可用的最低检查</h2>
-<ul>
-<li>以 index.html 为入口。图片、图标、字体、样例数据与脚本放在本地，使用相对路径。检查使用许可，保留关键图标的矢量源文件。</li>
-<li>在另一个含空格的目录解压，断网直接打开，实际走完主流程和一条失败恢复路径。检查窄屏、目标宽度、长标题与返回手势。桌面产品补键盘焦点和窗口缩放。</li>
-<li>需要登录、上传、播放、发送或支付时使用本地样例，列清模拟范围，避免真实写入。原型通过只说明交互可体验。</li>
-<li>锁定版本和代表截图。记录图标映射、字重字号、间距、动效触发与中断规则。后续还原对比以这版 HTML 为准。</li>
-</ul>
-<h2>展示方式</h2>
-<blockquote>
-<p>请体验【入口 → 关键操作 → 返回】和【失败 → 重试】。本版【编号】模拟了【能力】，尚未验证【风险】。这版是否可以作为实现基准？</p>
-</blockquote>
-<p>“选了某个风格”不等于“完整设计通过”。只确认稿件时先核对关键风险，未获得开发授权不建完整工程。用户明确要求只做设计时到此结束。用户已说“验证通过直接开发”时记录条件，到 <a href="#s7">Develop</a> 根据试样结果执行。</p>
-<p><strong>本节点结束时</strong>　按版本保存 HTML、离线包、素材及试用记录。Develop 读取明确采用的版本与开工限制。 <a href="#s2">核对流转条件</a> · <a href="#s17">更新进度</a></p>
+</section><section id="s6"><label>通用流程　/　core/design.md</label><h1>Design · 逐页看设计</h1>
+<p><strong>输出</strong>　可离线打开的画板总览、独立 HTML 页面、编号和状态说明、素材与 ZIP。目标是让产品可以直接说“改第 03 张”，无需操作应用才能找到页面。</p>
+<h2>先定交付物</h2>
+<p>用户已指定交付目标产品时，逐页稿只用于评审。明确说“按这版开始还原”“直接做 App”时，使用已批准的风格或画板进入目标端工程，不再做第二套 HTML。仅选风格时才走本页的设计评审。只有明确要求“只做设计”时才可在设计确认后结束。</p>
+<h2>每个页面和关键状态各一张</h2>
+<ol>
+<li>由需求编号列出页面与状态清单。先放核心页面，再按功能分组展开。首页、播放中、暂停、选集、搜索结果、空态、失败重试各自独立，不能共用一个需要操作才能切换的入口。</li>
+<li>每张画板用目标尺寸制作静态 HTML 和 CSS，文字与图标可编辑。使用真实授权的本地素材，标明尺寸、功能编号、状态、触发条件和预期变化。长列表和长表单补长图或下半页。弹层展示遮罩与底层。动效用关键帧和文字说明，必要时另附录屏。</li>
+<li>仅审阅外壳提供分组、放大、上一页和下一页。画板中不挂业务路由、计时器、输入提交、模拟播放或本地数据。用户明确需要交互原型时可另附，不能替代逐页稿。</li>
+<li>同一版本从总览直接打开任意一张，也能单独打开对应的 pages 文件。无需登录、联网、输入关键词、点击应用 Tab 或制造错误才能看稿。</li>
+</ol>
+<h2>输出方法</h2>
+<p>在当前产品目录下单独建工作文件夹。下面的清单示例仅说明一种状态，实际要覆盖全部可见功能及其关键状态。</p>
+<pre><code class="language-text">设计工作稿/
+  boards.json
+  pages/search-empty.html
+  assets/
+  checks.md
+</code></pre>
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;书签&quot;,
+  &quot;subtitle&quot;: &quot;移动端 · 第一版&quot;,
+  &quot;pages&quot;: [
+    {&quot;id&quot;:&quot;search-empty&quot;,&quot;group&quot;:&quot;搜索&quot;,&quot;title&quot;:&quot;无结果&quot;,&quot;features&quot;:&quot;F05&quot;,&quot;note&quot;:&quot;搜索没有匹配项时保留关键词，显示清空入口。&quot;,&quot;width&quot;:390,&quot;height&quot;:844}
+  ],
+  &quot;nonvisual&quot;: {&quot;F06&quot;:&quot;重启后检查本地记录是否保留&quot;}
+}
+</code></pre>
+<p>id 使用小写英文、数字和短横线。素材相对页面引用，例如 ../assets/cover.jpg。没有非界面功能时省略 nonvisual。画板和非界面功能的编号并集应与提案一致。首次生成前写检查计划，复验后把结果补到 checks.md 并重新打包。</p>
+<pre><code class="language-sh">python3 &quot;&lt;技能目录&gt;/scripts/boards.py&quot; &quot;设计工作稿&quot;
+</code></pre>
+<p>生成的 index.html 为总览，review-编号.html 为单页审阅，offline.zip 为分发包。用含空格的新目录离线解压，检查所有画板的图片、字体、长标题、安全区、尺寸和前后翻页。只把工作文件夹提交给 snapshot。生成器会重建总览和 ZIP，勿直接修改已展示快照。</p>
+<h2>交付给用户</h2>
+<p>给出总览、页数、分组、离线包和需要决定的一件事。按编号接收修改，保留旧稿。若有工程目标，写清目标平台及下一步。若已有该版本的实施授权，直接按 <a href="#s7">Develop</a> 进入真实工程。确认视觉不自动授权发布。</p>
 </section><section id="s7"><label>通用流程　/　core/develop.md</label><h1>Develop · 判断可行性，再按授权实施</h1>
-<p><strong>输入</strong>　确认版交互稿、产品定义、目标环境与已有授权材料。<br />
+<p><strong>输入</strong>　已确定的逐页稿或直接开工时的选定风格、产品定义、目标环境与已有授权材料。<br />
 <strong>人工决定 ④</strong>　是否按展示的技术条件开始实现。<br />
 <strong>输出</strong>　技术决策、可追踪任务、可复现的运行版本与说明。</p>
+<h2>首次还原的交付</h2>
+<p>先从 progress.md 核对平台与授权。用户要求实现产品时，首个可运行版本就在目标端工程完成真实的核心路径。按提案逐项核对行为与技术边界，沿用约定的 SDK 和服务契约。原生端使用真实构建目标，跨端框架按目标宿主分别运行，Web 验证实际应用入口和数据服务，小程序使用目标宿主。按原版功能逐项核对数据源、接口、鉴权、状态恢复与异常处理。模拟数据、静态画板和 Preview 只能作为辅助。缺少服务授权时标明受阻，继续无关功能，不能用网页或模拟播放填补实际能力。保留真实运行证据，按<a href="#s3">命令说明</a>提交。</p>
 <h2>先判断目标与实现方式</h2>
 <p>先确认要运行在哪里，再识别业务代码由哪种技术实现。按<a href="#s9">适配规则</a>检查已有工程的真实入口和构建方式。原项目可用时优先评估沿用技术栈。没有原工程时，根据需求、目标平台和已有约束给出建议与备选，标注尚未证实的部分。HTML 原型只说明设计，不决定生产技术。</p>
 <h2>用最小样本回答开工风险</h2>
@@ -708,7 +806,7 @@
 </section><section id="s8"><label>通用流程　/　core/verify.md</label><h1>Verify · 以可复验结论结束</h1>
 <p>执行人依次完成 UI 对照、全功能测试、工程质量验收、独立代码重复度测试。用<a href="#s23">证据模板</a>关联功能、场景、构建版本与实测记录。不设置额外的归档或签收步骤。</p>
 <h2>1　UI 对照</h2>
-<p>固定同样的内容、语言、尺寸与状态，逐页对照已确认的 HTML 和目标端。检查字体、图标、信息层级、长文本、底栏、安全区、键盘和弹层。用录屏或操作时间线验证转场、滑动、加载、打断与恢复。区分功能受阻、偏离设计和可接受的平台差异。按稿修复不必重选风格。</p>
+<p>固定同样的内容、语言、尺寸与状态，逐页对照已确认画板或获准直接实施的风格与目标端。检查字体、图标、信息层级、长文本、底栏、安全区、键盘和弹层。用录屏或操作时间线验证转场、滑动、加载、打断与恢复。区分功能受阻、偏离设计和可接受的平台差异。按稿修复不必重选风格。</p>
 <h2>2　全功能与回归</h2>
 <div class="grid"><table>
 <thead>
@@ -744,6 +842,7 @@
 </tr>
 </tbody>
 </table></div>
+<p>逐端按功能复原表反查原版与实现。SDK 能初始化不代表关键回调可用，接口返回成功还要核对界面结果和重新进入后的数据。原版使用真实服务时，静态数据、替身或预览只能算联调前的试样。缺配置、地区不可用、无法重现原版的部分单列受阻，不得自动降级。</p>
 <p>从规格反查用例，不能只按已开发页面测试。逐项标记通过、未通过、受阻、未测或不适用，最后一项需说明依据。缺陷保留触发条件、实际结果与版本。修复后复跑原步骤及相邻路径。对不可逆操作使用获准的测试环境。</p>
 <h2>3　工程质量验收</h2>
 <ul>
@@ -1122,7 +1221,19 @@ openspec/
 <tbody>
 <tr>
 <td>工作目标 / 本次做到哪里</td>
-<td>【例如完成全流程，或只交可操作 HTML】</td>
+<td>【例如完成全流程，或只交逐页设计稿】</td>
+</tr>
+<tr>
+<td>最终交付</td>
+<td>product</td>
+</tr>
+<tr>
+<td>实现技术栈</td>
+<td>auto</td>
+</tr>
+<tr>
+<td>实现基准</td>
+<td>逐页设计稿</td>
 </tr>
 <tr>
 <td>输入</td>
@@ -1224,7 +1335,10 @@ openspec/
 
 | 字段 | 当前值 |
 |---|---|
-| 工作目标 / 本次做到哪里 | 【例如完成全流程，或只交可操作 HTML】 |
+| 工作目标 / 本次做到哪里 | 【例如完成全流程，或只交逐页设计稿】 |
+| 最终交付 | product |
+| 实现技术栈 | auto |
+| 实现基准 | 逐页设计稿 |
 | 输入 | 【需求位置和版本】、【Figma 永久链接和读取范围】 |
 | 需求读取 | 待读取 |
 | 原稿读取 | 待读取 |
@@ -1282,8 +1396,8 @@ openspec/
 <td></td>
 </tr>
 <tr>
-<td>D03 · ③ 交互稿</td>
-<td>可体验 HTML、ZIP 和模拟项</td>
+<td>D03 · ③ 逐页稿</td>
+<td>逐页画板、状态、ZIP 或直接采用的风格与授权</td>
 <td></td>
 <td></td>
 </tr>
@@ -1312,7 +1426,7 @@ openspec/
 |---|---|---|---|
 | D01 · ① 产品定义 | 文档、首版预览、提案和验收场景 | | |
 | D02 · ② 视觉方向 | 同任务 10 张效果图与取舍 | | |
-| D03 · ③ 交互稿 | 可体验 HTML、ZIP 和模拟项 | | |
+| D03 · ③ 逐页稿 | 逐页画板、状态、ZIP 或直接采用的风格与授权 | | |
 | D04 · ④ 开工条件 | 技术试样、差异和建议 | | |
 
 ## 执行人复用的记录行
@@ -1365,6 +1479,34 @@ openspec/
 </tr>
 </tbody>
 </table></div>
+<h2>功能复原与差异</h2>
+<p>每个功能编号一行。来源写实测版本、文件与符号或需求章节。未取得证据写明缺口。方式选 local、service、sdk、excluded 或 pending。需要同时验证多种来源时用加号连接，例如 sdk + service。pending 和 excluded 只能单独使用。</p>
+<div class="grid"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>原版证据</th>
+<th>产品必须保留</th>
+<th>产品可调整</th>
+<th>代码可重构</th>
+<th>不可擅改的约束</th>
+<th>真实验收方法</th>
+<th>方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>【依据】</td>
+<td>【结果与异常】</td>
+<td>【可改变的体验】</td>
+<td>【内部实现】</td>
+<td>【SDK、接口、数据或授权】</td>
+<td>【端、动作和结果】</td>
+<td>pending</td>
+</tr>
+</tbody>
+</table></div>
 <h2>Impact</h2>
 <p>【涉及的入口、平台、数据、服务依赖、兼容性及仍需验证的关键风险】</p>
 <p><strong>评审状态</strong>　【缺原稿时只说明待补材料。资料和场景核验后再请用户确认本版。】</p>
@@ -1397,6 +1539,14 @@ openspec/
 | 功能 ID | 文档或画面依据 | 用户动作 | 验收条件与例外 |
 |---|---|---|---|
 | F01 | 【章节或节点】 | 【在什么条件下做什么】 | 【可观察结果、失败和恢复】 |
+
+## 功能复原与差异
+
+每个功能编号一行。来源写实测版本、文件与符号或需求章节。未取得证据写明缺口。方式选 local、service、sdk、excluded 或 pending。需要同时验证多种来源时用加号连接，例如 sdk + service。pending 和 excluded 只能单独使用。
+
+| 编号 | 原版证据 | 产品必须保留 | 产品可调整 | 代码可重构 | 不可擅改的约束 | 真实验收方法 | 方式 |
+|---|---|---|---|---|---|---|---|
+| F01 | 【依据】 | 【结果与异常】 | 【可改变的体验】 | 【内部实现】 | 【SDK、接口、数据或授权】 | 【端、动作和结果】 | pending |
 
 ## Impact
 
@@ -1566,6 +1716,7 @@ openspec/
 </tbody>
 </table></div>
 <h2>2. 功能与回归</h2>
+<p>按每个目标端分别记录。对照原版行为、数据来源和 SDK 回调，标明测试环境。演示材料不能填入实际通过项。按产品定义中的复原表为每个编号保留实测文件，见<a href="#s3">命令说明</a>。</p>
 <div class="grid"><table>
 <thead>
 <tr>
@@ -1660,6 +1811,8 @@ openspec/
 | | | | |
 
 ## 2. 功能与回归
+
+按每个目标端分别记录。对照原版行为、数据来源和 SDK 回调，标明测试环境。演示材料不能填入实际通过项。按产品定义中的复原表为每个编号保留实测文件，见[命令说明](../../core/commands.md)。
 
 | 功能 / 场景 / 任务 | 用例及前置条件 | 操作与预期 | 实际结果与证据 | 状态 |
 |---|---|---|---|---|
@@ -2019,7 +2172,10 @@ el("make").onclick=()=>{
  if(!path||/^https?:/i.test(path))throw Error('请填写项目目录、已附进度文件名或 progress.md 路径。');
  text='$wukong72spec 请按《Wukong72Spec 工作手册》继续已有项目。\n项目或进度位置　'+path+'\n\n先查进度，已暂停时执行 resume 并回读状态，核对最近有效决定、实际产物和输入版本。按当前状态从第一个未完成动作继续。已完成的内容不重做，待决定时只问当前问题，受阻时说明最小恢复条件。先分版保存产物，再更新进度和下一动作。遵守已有的开工限制。';
  }else{
- text='$wukong72spec 按《Wukong72Spec 工作手册》启动项目。\n需求文档　'+source(el("doc").value.trim())+'\n首版 Figma　'+figma(el("fig").value.trim())+'\n\n先查是否已有同一目标的 progress.md，已有则按记录续做。新目标先建独立变更目录和进度记录，再进入 Explore。读取正文，用 Figma MCP 核对并保存原稿。缺原稿只保存受阻草稿并请求补齐。材料齐全再交一份带差异与验收场景的产品定义，等我确认。按手册的流转表分版保存产物，先记决定再推进。每次停下写清下一动作。未授权时不创建应用。';
+ const materials=source(el("doc").value.trim());
+ const design=el("fig").value.trim();
+ const original=design?'首版 Figma　'+figma(design):'原稿待补，先分析已有资料，省略 --figma，不填示例链接。';
+ text='$wukong72spec 按《Wukong72Spec 工作手册》启动项目。\n原版源码或需求文档　'+materials+'\n'+original+'\n\n先查是否已有同一目标的 progress.md，已有则按记录续做。新目标从已有资料进入 Explore。只有源码时先归纳一份有出处的需求记录，再建立变更。分析原版的真实功能，分清产品和代码可调整的部分、必须保留的 SDK 与接口契约。提供 Figma 链接时用 Figma MCP 核对原稿。缺原稿只保存受阻草稿并请求补齐。材料齐全再交一份含功能复原与差异表、逐端验收场景的产品定义，等我确认。按手册分版保存产物和决定。未授权时不创建应用。';
  }
  el("draft").hidden=false;el("out").value=text;
  el("msg").textContent=resumeMode?"已生成续做指令。":"已生成启动指令。链接仅保留文档路径与 Figma 节点。";

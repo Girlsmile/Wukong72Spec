@@ -43,7 +43,10 @@ el("make").onclick=()=>{
  if(!path||/^https?:/i.test(path))throw Error('请填写项目目录、已附进度文件名或 progress.md 路径。');
  text='$wukong72spec 请按《Wukong72Spec 工作手册》继续已有项目。\n项目或进度位置　'+path+'\n\n先查进度，已暂停时执行 resume 并回读状态，核对最近有效决定、实际产物和输入版本。按当前状态从第一个未完成动作继续。已完成的内容不重做，待决定时只问当前问题，受阻时说明最小恢复条件。先分版保存产物，再更新进度和下一动作。遵守已有的开工限制。';
  }else{
- text='$wukong72spec 按《Wukong72Spec 工作手册》启动项目。\n需求文档　'+source(el("doc").value.trim())+'\n首版 Figma　'+figma(el("fig").value.trim())+'\n\n先查是否已有同一目标的 progress.md，已有则按记录续做。新目标先建独立变更目录和进度记录，再进入 Explore。读取正文，用 Figma MCP 核对并保存原稿。缺原稿只保存受阻草稿并请求补齐。材料齐全再交一份带差异与验收场景的产品定义，等我确认。按手册的流转表分版保存产物，先记决定再推进。每次停下写清下一动作。未授权时不创建应用。';
+ const materials=source(el("doc").value.trim());
+ const design=el("fig").value.trim();
+ const original=design?'首版 Figma　'+figma(design):'原稿待补，先分析已有资料，省略 --figma，不填示例链接。';
+ text='$wukong72spec 按《Wukong72Spec 工作手册》启动项目。\n原版源码或需求文档　'+materials+'\n'+original+'\n\n先查是否已有同一目标的 progress.md，已有则按记录续做。新目标从已有资料进入 Explore。只有源码时先归纳一份有出处的需求记录，再建立变更。分析原版的真实功能，分清产品和代码可调整的部分、必须保留的 SDK 与接口契约。提供 Figma 链接时用 Figma MCP 核对原稿。缺原稿只保存受阻草稿并请求补齐。材料齐全再交一份含功能复原与差异表、逐端验收场景的产品定义，等我确认。按手册分版保存产物和决定。未授权时不创建应用。';
  }
  el("draft").hidden=false;el("out").value=text;
  el("msg").textContent=resumeMode?"已生成续做指令。":"已生成启动指令。链接仅保留文档路径与 Figma 节点。";
